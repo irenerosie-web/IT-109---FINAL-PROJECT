@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pokemon Team Builder</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <h1>Pokemon Team Builder</h1>
+        <p>
+          Explore the world of Pokemon, search for your favorites, and filter
+          them by type. Add them to your team, give each one a nickname, and add
+          your own notes.
+        </p>
+        <a class="cta" href="#browse">Start building</a>
+      </div>
+      <img id="heroImg" alt="" />
+    </header>
+
+    <main>
+      <p id="message" role="status"></p>
+
+      <section>
+        <h2>Dashboard: My Collection</h2>
+        <p class="total">
+          Total Pokemon collected: <strong id="total">0</strong>
+        </p>
+        <div id="team" class="grid"></div>
+      </section>
+
+      <section id="browse">
+        <h2>All Pokemon</h2>
+        <form id="searchForm" class="row">
+          <input
+            id="searchInput"
+            placeholder="Enter name or number (e.g. pikachu)"
+            aria-label="Search Pokemon"
+          />
+          <button>Search</button>
+        </form>
+        <div id="types" class="row"></div>
+        <div id="list" class="grid"></div>
+        <div class="row between">
+          <button id="prev">Previous</button>
+          <button id="next">Next</button>
+        </div>
+      </section>
+    </main>
+    <footer>Data provided by PokeAPI · ITE 109 Final Project</footer>
+
+    <!-- Form para sa Create ug Update -->
+    <dialog id="dialog">
+      <form id="teamForm">
+        <h3 id="formTitle"></h3>
+        <label>Nickname <input id="nickname" maxlength="20" /></label>
+        <label
+          >Notes <textarea id="notes" rows="3" maxlength="150"></textarea>
+        </label>
+        <p id="formError" class="error"></p>
+        <div class="row between">
+          <button type="button" id="cancel">Cancel</button>
+          <button>Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Confirmation dialog para sa Delete -->
+    <dialog id="deleteDialog">
+      <h3>Delete Pokemon</h3>
+      <p id="deleteText"></p>
+      <div class="row between">
+        <button type="button" id="deleteNo">Cancel</button>
+        <button type="button" id="deleteYes" class="danger">Delete</button>
+      </div>
+    </dialog>
+
+    <script src="/js/script.js"></script>
+  </body>
+</html>
